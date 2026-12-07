@@ -1,4 +1,4 @@
-# rt-denoiser — Real-Time Neural Noise Suppression (PyTorch → ONNX → C++)
+# rt-denoiser - Real-Time Neural Noise Suppression (PyTorch → ONNX → C++)
 
 [![CI](https://github.com/ph0123/Real-time-ML-Noise-Suppression/actions/workflows/ci.yml/badge.svg)](https://github.com/ph0123/Real-time-ML-Noise-Suppression/actions/workflows/ci.yml)
 
@@ -7,8 +7,6 @@ CNN-2D, RNN, BiRNN, LSTM, GRU) are trained and compared in PyTorch; the best
 **real-time** model is exported as a **stateful streaming ONNX** graph and
 deployed in a C++ audio pipeline that processes 8 ms hops at **well under 1 ms of
 CPU inference per hop** (the recurrent models run at RTF ≈ 0.02–0.05).
-
-<span style="color:red">Deployment Sandbox Notes: This project is strictly for educational exploration and technical testing, specifically focused on taking a deep learning audio model and deploying it within a C++ environment for real-time applications. It is not intended to be a production-ready software product or an optimized "best solution." There is no additional model fine-tuning or architectural modification involved; the sole objective is to successfully bridge the gap between PyTorch and C++.
 
 **Listen:** [noisy input](demo/noisy_sample.wav) → [denoised output](demo/denoised_sample.wav)
 
@@ -45,7 +43,7 @@ reads the state shape from the ONNX file, so one engine runs any of the models.
 
 ## Results
 
-Six architectures compared on VoiceBank-DEMAND (short CPU demo run — a subset
+Six architectures compared on VoiceBank-DEMAND (short CPU demo run - a subset
 with early stopping).
 
 **Quality (test set, best value per column in bold):**
@@ -61,11 +59,11 @@ with early stopping).
 
 Noisy baseline: PESQ 2.18, STOI 0.917, RMSE 0.465. Absolute scores are modest by
 design (short demo run); the trends and the real-time comparison are the point.
-The winner among the real-time recurrent models (included **RNN / GRU / LSTM**) varies run-to-run. They sit within ~0.03 PESQ of each other — so "LSTM won this run" is not a strong
+The winner among the real-time recurrent models (included **RNN / GRU / LSTM**) varies run-to-run. They sit within ~0.03 PESQ of each other - so "LSTM won this run" is not a strong
 claim; a full-data run separates them. Large offline SOTA models reach PESQ ≈
-3.0–3.3 — this project is tiny, causal, and built for real-time CPU inference.
+3.0–3.3 - this project is tiny, causal, and built for real-time CPU inference.
 
-**Real-time inference — measured in the C++ / ONNX-Runtime engine** (8-core CPU;
+**Real-time inference - measured in the C++ / ONNX-Runtime engine** (8-core CPU;
 [1.model_selection_and_export_onnx/results/benchmark.md](1.model_selection_and_export_onnx/results/benchmark.md)):
 
 | Model | Per-hop (ms) | RTF | ONNX size |
@@ -77,7 +75,7 @@ claim; a full-data run separates them. Large offline SOTA models reach PESQ ≈
 | CNN-2D | 5.92 | 0.740 | 0.1 MB |
 
 The 8 ms budget = one 16 kHz hop. Note CNN-2D has the *fewest* params (19 k) yet
-is *by far* the slowest (5.92 ms, 74 % of budget) — 2-D convolution over the
+is *by far* the slowest (5.92 ms, 74 % of budget) - 2-D convolution over the
 whole spectrogram window each hop is expensive regardless of param count. The
 recurrent nets are O(1)/frame and use 0.15–0.39 ms. Algorithmic latency is
 ~32–40 ms (causal, zero lookahead).
@@ -131,4 +129,4 @@ make
 
 This project is licensed under the [MIT License](LICENSE).
 
-VoiceBank-DEMAND dataset has its own license — see its page.
+VoiceBank-DEMAND dataset has its own license - see its page.
